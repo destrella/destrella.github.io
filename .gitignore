@@ -2,3 +2,14 @@
 .DS_Store
 error_log
 access_log
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/tests/
+package*
+playwright*
