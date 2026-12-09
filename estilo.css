@@ -55,7 +55,11 @@ img{
 	max-width:100%;
 	height:auto;
 }
+a{
+	cursor:pointer;
+}
 
+/* ---- Encabezados ---- */
 h1{
 	font-weight:100;
 	padding:0;
@@ -68,32 +72,17 @@ h2,h3,h4,h5,h6,p,pre,blockquote{
 	margin-left:auto;
 	margin-right:auto;
 }
-h2{
+h2, h3, h4, h5, h6 {
 	color:#FFB742;
 	text-shadow:0px 2px 2px rgba(0,0,0,.69);
 	margin-bottom:0;
 	text-align:center;
+}
+h2{
 	border-bottom:1px solid #000;
 }
-h3{
-	color:#FFB742;
-	text-shadow:0px 2px 2px rgba(0,0,0,.69);
-	margin-bottom:0;
-	text-align:center;
-}
-a{
-	cursor:pointer;
-}
-footer{
-	background:#000;
-	color:#3c3c3c;
-	font-size:.8em;
-	text-align:center;
-	padding:1em;
-}
-footer p{
-	margin:0 auto;
-}
+
+/* ---- Encabezado y Navegación ---- */
 header#Encabezado{
 	color:#fff;
 	top:0;
@@ -132,22 +121,6 @@ nav a:focus-visible{
 	align-content: center;
 	height:100%;
 }
-.flex{
-	display:flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	align-content:center;
-	align-items: center;
-}
-.oculto{
-	clip:rect(1px,1px,1px,1px);
-	clip-path:inset(50%);
-	height:1px;
-	overflow:hidden;
-	position:absolute;
-	white-space:nowrap;
-	width:1px;
-}
 /* Enlace "saltar al contenido": oculto hasta recibir el foco del teclado. */
 .skip-link{
 	clip:rect(1px,1px,1px,1px);
@@ -170,43 +143,7 @@ nav a:focus-visible{
 	width:auto;
 	z-index:100;
 }
-.grid{
-	margin:1em;
-	padding:1em;
-	width:30em;
-	max-width:100%;
-	min-height:28em;
-	display:grid;
-	align-items: flex-end;
-	justify-items: center;
-	background:#000 50% 0 no-repeat;
-	background-size:contain;
-	border-radius:6px;
-	box-shadow:0 0 16px rgba(0,0,0,.69);
-}
-
-blockquote > cite{
-	display:block;
-	text-align:right;
-	font-weight:900;
-	font-style: normal;
-}
-blockquote > cite::before{
-	content:'—';
-}
-.grid .texto{
-	color:#f2f2f2;
-	background:rgba(0,0,0,.7);
-	width:100%;
-	padding:.25rem 1em;
-	margin:0 auto;
-	letter-spacing:.05em;
-	border-radius:6px;
-	transition:all .5s;
-	-webkit-backdrop-filter: blur(15px);
-	backdrop-filter: blur(15px);
-}
-
+/* ---- Hero ---- */
 #Hero{
 	width:100%;
 	aspect-ratio: 16/9;
@@ -226,21 +163,42 @@ blockquote > cite::before{
 	margin:0;
 	max-width:90%;
 }
-#Hero .fnd{
-	width:100%;
-	height:100%;
-	position:absolute;
-	top:0;
-	left:0;
-	z-index:1;
-}
-
-
-
-#Proyectos .grid{
+/* ----  Article ---- */
+article > div {
+	margin:.5rem auto;
 	width:calc(30em + 300px);
 	max-width:100%;
 	min-height: max-content;
+	color:#f2f2f2;
+	background:rgba(0,0,0,.7);
+	padding:.25rem 1em;
+	letter-spacing:.05em;
+	border-radius:6px;
+	transition:all .5s;
+	backdrop-filter: blur(15px);
+}
+article p{
+	text-align:center;
+}
+article a,
+article a:visited{
+	color:#FFB742;
+}
+/* ---- Flex para cards ---- */
+.flex{
+	display:flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-content:center;
+	align-items: center;
+	gap:2rem;
+}
+/* ---- Proyectos ---- */
+#Proyectos article{
+	width:calc(30em + 300px);
+	max-width:100%;
+	min-height: max-content;
+	display:grid;
 	grid-template-areas:
 		"img tit"
 		"img txt";
@@ -248,8 +206,11 @@ blockquote > cite::before{
 	gap:0 1em;
 	color:#ccc;
 	align-items: start;
-	justify-content: left;
-	justify-items: left;
+	background:rgba(0,0,0,.7);
+	border-radius:6px;
+	box-shadow:0 0 16px rgba(0,0,0,.69);
+	padding:1em;
+	justify-items: center;
 }
 #Proyectos img{
 	width:300px;
@@ -257,35 +218,68 @@ blockquote > cite::before{
 	height:auto;
 	grid-area: img;
 }
+#Proyectos h3{
+	margin-top:0;
+}
 #Proyectos ul,
 #proyectos p:first-child{
 	margin-top:0;
 }
-
+/* ---- Testimonios ---- */
 #Testimonios{
 	background: #000;
 	box-shadow: inset 0 -20px 16px -20px #999,inset 0 20px 16px -22px #999;
 }
-#Testimonios .grid{
+#Testimonios .flex{
+	gap:4rem 2rem;
+}
+#Testimonios article{
 	background-color:rgba(255,255,255,.69);
 	height:max-content;
 	min-height: max-content;
+	padding:0 1rem 1rem;
+	border-radius: 6px;
+	box-shadow: 0 0 16px rgba(0,0,0,.69);
 }
 #Testimonios > h2{
 	border-bottom-color:#444;
+	margin:0 auto 4rem;
+}
+#Testimonios h3{
+	clip:rect(1px,1px,1px,1px);
+	clip-path:inset(50%);
+	height:1px;
+	overflow:hidden;
+	position:absolute;
+	white-space:nowrap;
+	width:1px;
 }
 #Testimonios img{
+	background-color:#EDEDED;
 	border-radius:50%;
 	width:150px;
 	height:auto;
 	max-width:50%;
 	box-shadow:0 0 16px rgba(255,255,255,.9);
+	aspect-ratio: 1;
+	margin:-2rem auto 0;
+	display:block;
 }
-#Testimonios cite span{
+/* ---- Cita ---- */
+blockquote > cite{
+	display:block;
+	text-align:right;
+	font-weight:900;
+	font-style: normal;
+}
+blockquote > cite::before{
+	content:'—';
+}
+cite span{
 	font-weight:100;
 	font-size:.8em;
 }
-
+/* -- Perfil -- */
 .LI-profile-badge{
 	width:330px;
 	margin:1em auto;
@@ -321,11 +315,21 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 	background-color:#303030!important;
 }
 
-#Herramientas.flex{
-	align-items: flex-end;
+#Acerca-de p{
+	text-align: center;
 }
-#Herramientas .grid{
-	background-color:rgba(255,255,255,.69);
+#Acerca-de p,
+#Acerca-de ul{
+	color:#CCC;
+}
+#Herramientas{
+	display:flex;
+	gap:2rem;
+	justify-items: center;
+	align-items: flex-end;
+	margin-top:1rem;
+}
+#Herramientas div{
 	width:500px;
 	max-width:100%;
 	min-height: max-content;
@@ -333,57 +337,35 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 	align-content: end;
 	margin-top:0;
 }
-#Herramientas .grid:first-child{
+#Herramientas > :first-child{
 	background: url(img/herramientas.png) 50% 102% no-repeat;
 	background-size:contain;
 }
-#Herramientas .grid:last-child{
+#Herramientas > :last-child{
 	background: url(img/herramientas-servidor.png) 50% 100% no-repeat;
 	background-size:contain;
 }
-#Acerca-de p,
-#Acerca-de ul{
-	color:#ccc;
-}
-#Acerca-de ul{
+#Herramientas ul{
+	margin:0 auto 11rem;
+	padding:1em 1em 1em 2em;
+	max-width:300px;
+	border-radius: 6px;
+	box-shadow: 0 0 16px rgba(0,0,0,.69);
 	background-color:rgba(0,0,0,.69);
-	border-radius:6px;
-	padding:1em;
-	padding-left:2em;
-	margin:0 0 11em;
-	-webkit-backdrop-filter: blur(15px);
 	backdrop-filter: blur(15px);
 }
-
-
-#Intro p.intro{
-	color:#ddd;
+/* ---- Pie ---- */
+footer{
+	background:#000;
+	color:#3c3c3c;
+	font-size:.8em;
 	text-align:center;
+	padding:1em;
 }
-#Intro p.intro strong{
-	color:#FFB742;
-}
-#Experiencia .grid{
-	width:calc(30em + 300px);
-	max-width:100%;
-	min-height:max-content;
-	display:block;
-	text-align:left;
-	color:#ccc;
-}
-#Experiencia .grid h3{
-	text-align:left;
-	margin-left:0;
-	margin-right:0;
-	max-width:none;
-}
-#Experiencia .grid ul,
-#Experiencia .grid p{
-	color:#ccc;
-	max-width:none;
-}
-#Proyectos .grid a{
-	color:#FFB742;
+footer p{
+	margin:0 auto;
+	max-width: 90vw;
+	font-size:.8rem;
 }
 
 /* Respetar la preferencia de movimiento reducido del sistema. */
@@ -399,3 +381,4 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 		transition-duration:.01ms !important;
 	}
 }
+
