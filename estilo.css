@@ -326,6 +326,7 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 	display:flex;
 	gap:2rem;
 	justify-items: center;
+	justify-content: center;
 	align-items: flex-end;
 	margin-top:1rem;
 }
