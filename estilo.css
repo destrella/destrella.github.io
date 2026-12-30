@@ -1,13 +1,27 @@
+/* Paleta: azul marino profundo con acento ámbar (misma de la portada de LinkedIn). */
+:root{
+	--fondo:#0A1120;
+	--fondo-claro:#132A42;
+	--fondo-oscuro:#060C16;
+	--superficie:rgba(7,13,24,.72);
+	--acento:#FFB742;
+	--texto:#F5F8FC;
+	--texto-suave:#B2C4D6;
+	--texto-oscuro:#1B2A3D;
+	--borde:#1E3A56;
+}
 *,
 ::before,
 ::after{
 	box-sizing: border-box;
 }
 ::selection {
-	background: #1f59c8;
+	background: var(--acento);
+	color: var(--fondo);
 }
 ::-moz-selection {
-	background: #1959c8;
+	background: var(--acento);
+	color: var(--fondo);
 }
 :target:before {
     content: "";
@@ -16,8 +30,9 @@
     margin: 1.25rem 0 0;
 }
 html{
-	background:#303030;
-	color:#333;
+	background:linear-gradient(180deg, var(--fondo), var(--fondo-claro));
+	background-attachment:fixed;
+	color:var(--texto);
 	margin:0;
 	padding:0;
 	scroll-behavior: smooth;
@@ -73,13 +88,13 @@ h2,h3,h4,h5,h6,p,pre,blockquote{
 	margin-right:auto;
 }
 h2, h3, h4, h5, h6 {
-	color:#FFB742;
+	color:var(--acento);
 	text-shadow:0px 2px 2px rgba(0,0,0,.69);
 	margin-bottom:0;
 	text-align:center;
 }
 h2{
-	border-bottom:1px solid #000;
+	border-bottom:1px solid var(--borde);
 }
 
 /* ---- Encabezado y Navegación ---- */
@@ -91,11 +106,11 @@ header#Encabezado{
 	width:100%;
 	z-index:99;
 	backdrop-filter:blur(15px);
-	background:rgba(34, 34, 34, 0.7) url(img/destrella-logo.svg) 1em 50% no-repeat;
+	background:rgba(10, 17, 32, 0.72) url(img/destrella-logo.svg) 1em 50% no-repeat;
 	background-size:contain;
 	padding:.5em 0 .5em 4.2em;
-	border-bottom:1px solid #000;
-	box-shadow: 0 0 16px #000;
+	border-bottom:1px solid var(--borde);
+	box-shadow: 0 0 16px rgba(4,8,16,.8);
 }
 nav a,
 nav a:visited{
@@ -132,10 +147,10 @@ nav a:focus-visible{
 	width:1px;
 }
 .skip-link:focus-visible{
-	background:#FFB742;
+	background:var(--acento);
 	clip:auto;
 	clip-path:none;
-	color:#000;
+	color:var(--fondo);
 	height:auto;
 	left:1em;
 	padding:.5em 1em;
@@ -169,8 +184,8 @@ article > div {
 	width:calc(30em + 300px);
 	max-width:100%;
 	min-height: max-content;
-	color:#f2f2f2;
-	background:rgba(0,0,0,.7);
+	color:var(--texto);
+	background:var(--superficie);
 	padding:.25rem 1em;
 	letter-spacing:.05em;
 	border-radius:6px;
@@ -182,7 +197,7 @@ article p{
 }
 article a,
 article a:visited{
-	color:#FFB742;
+	color:var(--acento);
 }
 /* ---- Flex para cards ---- */
 .flex{
@@ -204,9 +219,9 @@ article a:visited{
 		"img txt";
 	grid-template-rows: 4em auto;
 	gap:0 1em;
-	color:#ccc;
+	color:var(--texto-suave);
 	align-items: start;
-	background:rgba(0,0,0,.7);
+	background:var(--superficie);
 	border-radius:6px;
 	box-shadow:0 0 16px rgba(0,0,0,.69);
 	padding:1em;
@@ -227,14 +242,15 @@ article a:visited{
 }
 /* ---- Testimonios ---- */
 #Testimonios{
-	background: #000;
-	box-shadow: inset 0 -20px 16px -20px #999,inset 0 20px 16px -22px #999;
+	background: var(--fondo-claro);
+	box-shadow: inset 0 -20px 16px -20px #2A4A6E,inset 0 20px 16px -22px #2A4A6E;
 }
 #Testimonios .flex{
 	gap:4rem 2rem;
 }
 #Testimonios article{
 	background-color:rgba(255,255,255,.69);
+	color:var(--texto-oscuro);
 	height:max-content;
 	min-height: max-content;
 	padding:0 1rem 1rem;
@@ -242,7 +258,7 @@ article a:visited{
 	box-shadow: 0 0 16px rgba(0,0,0,.69);
 }
 #Testimonios > h2{
-	border-bottom-color:#444;
+	border-bottom-color:var(--borde);
 	margin:0 auto 4rem;
 }
 #Testimonios h3{
@@ -290,7 +306,7 @@ body div.LI-profile-badge{
 body div.LI-profile-badge a.LI-simple-link,
 body div.LI-profile-badge a.LI-simple-link:active{
 	text-align:center;
-	color:#FFB742;
+	color:var(--acento);
 }
 body div.LI-profile-badge a.LI-simple-link::before{
 	content:" ";
@@ -312,7 +328,7 @@ body div.LI-profile-badge div{
 	text-align:left;
 }
 body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-container.horizontal.dark.large{
-	background-color:#303030!important;
+	background-color:var(--fondo-claro)!important;
 }
 
 #Acerca-de p{
@@ -320,7 +336,7 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 }
 #Acerca-de p,
 #Acerca-de ul{
-	color:#CCC;
+	color:var(--texto-suave);
 }
 #Herramientas{
 	display:flex;
@@ -352,13 +368,13 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 	max-width:300px;
 	border-radius: 6px;
 	box-shadow: 0 0 16px rgba(0,0,0,.69);
-	background-color:rgba(0,0,0,.69);
+	background-color:rgba(7,13,24,.69);
 	backdrop-filter: blur(15px);
 }
 /* ---- Pie ---- */
 footer{
-	background:#000;
-	color:#3c3c3c;
+	background:var(--fondo-oscuro);
+	color:var(--texto-suave);
 	font-size:.8em;
 	text-align:center;
 	padding:1em;
