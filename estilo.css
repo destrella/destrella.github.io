@@ -167,7 +167,7 @@ nav a:focus-visible{
 	align-items: center;
 	justify-items: center;
 	background-size:cover;
-	background-image: url(img/codigo-fuente.jpg);
+	background-image: url(img/codigo-fuente.webp);
 }
 #Hero img{
 	position:absolute;
@@ -311,7 +311,7 @@ body div.LI-profile-badge a.LI-simple-link:active{
 body div.LI-profile-badge a.LI-simple-link::before{
 	content:" ";
 	display:block;
-	background:url(img/destrella-perfil.jpg);
+	background:url(img/destrella-perfil.webp);
 	background-size:contain;
 	border-radius:50%;
 	width:150px;
@@ -355,11 +355,11 @@ body div.LI-profile-badge div div.LI-badge-container-horizontal-dark.LI-badge-co
 	margin-top:0;
 }
 #Herramientas > :first-child{
-	background: url(img/herramientas.png) 50% 102% no-repeat;
+	background: url(img/herramientas.webp) 50% 102% no-repeat;
 	background-size:contain;
 }
 #Herramientas > :last-child{
-	background: url(img/herramientas-servidor.png) 50% 100% no-repeat;
+	background: url(img/herramientas-servidor.webp) 50% 100% no-repeat;
 	background-size:contain;
 }
 #Herramientas ul{
